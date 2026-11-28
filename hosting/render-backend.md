@@ -38,7 +38,7 @@ Last verified: 2026-10-18.
 - **Auto-deploy on merge means a merge is a deploy.** While an app is in store review, do not merge backend changes: the reviewer uses the live API.
 - **Render has no spending cap.** Keep one fixed-price instance and check the billing page and bandwidth emails weekly.
 - **Backups:** decide where they are and test a restore; the free database tier has none.
-- **Billing alerts** on every paid service (database, object storage, hosting) so a bug or attack cannot become a bill.
+- **Billing alerts and spending caps:** check `checklists/attack-defense-checklist.md`.
 - **Migrations that copy data** (database to R2): default off, dry run first, never delete the source.
 - **Monitoring:** one monitor on the health endpoint; add alerts on spikes of failed logins and 429 responses.
 - **Cold starts:** a service that sleeps makes the first request slow; use an always-on instance for anything a reviewer or user must reach quickly.

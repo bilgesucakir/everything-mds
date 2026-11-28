@@ -58,12 +58,9 @@ Add a **concurrency cap** around the password check: many different IPs, each be
 
 ## 7. Everything else on the surface
 
-- API docs and admin panel files are public by default in many frameworks: decide if they should be.
 - CORS lists only the origins you need; no credentials unless required.
-- Security headers on the admin panel (content security policy, no framing).
-- No secrets in the repository or its history; scan the history before making a repo public.
 - Monitoring: alert on spikes of failed logins and 429 responses; a status check on the health endpoint.
-- Spending caps on every paid service so an attack cannot become a bill.
+- Public API docs and admin panels, security headers, secrets in the repository and spending caps: check [`attack-defense-checklist.md`](attack-defense-checklist.md).
 
 ## 8. Manual tests worth running (against a test account)
 
