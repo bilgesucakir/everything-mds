@@ -15,6 +15,7 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`app-review/review-notes-template.md`](app-review/review-notes-template.md) | App Review notes: template and worked example |
 | [`checklists/ui-quality-checklist.md`](checklists/ui-quality-checklist.md) | 20 UI checks and a ten-minute phone test |
 | [`checklists/login-security-checklist.md`](checklists/login-security-checklist.md) | Login and API security review points |
+| [`checklists/attack-defense-checklist.md`](checklists/attack-defense-checklist.md) | 20 common attacks (SQL/NoSQL injection, XSS, CSRF, DoS, bots, SSRF...) and how to guard against each, with layered rate limits, headers and release tests |
 | [`checklists/privacy-data-checklist.md`](checklists/privacy-data-checklist.md) | Data inventory, user rights, policy, Apple privacy answers |
 | [`claude/project-claude-md-guide.md`](claude/project-claude-md-guide.md) | What to put in each project's `CLAUDE.md` (backend, iPhone app, website) with templates |
 | [`workflow/board-and-cards.md`](workflow/board-and-cards.md) | GitHub Projects conventions and `gh` tips |
