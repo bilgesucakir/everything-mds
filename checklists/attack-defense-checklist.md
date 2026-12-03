@@ -9,6 +9,8 @@ adapt: Delete sections for parts the project does not have (no uploads, no brows
 
 For a web app or mobile app with an API and a database. Part A lists the attacks; Part B gives the defenses for each. Login, token and password-reset details are in [`login-security-checklist.md`](login-security-checklist.md) and are only linked here. It is a review aid, not a guarantee.
 
+Last updated: 2026-11-28.
+
 ## Part A: attacks to plan for
 
 | # | Attack | What the attacker does | What it costs you |

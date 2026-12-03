@@ -9,7 +9,7 @@ Project: <name>. Kind: <e.g. PWA web app, no backend / iOS app / API>. Languages
 Repo location: <local path, e.g. ~/everything-mds, or the GitHub URL https://github.com/<owner>/everything-mds>.
 
 How to find things:
-1. Read the repo's README.md (section "Extractor"). Every note has front matter: `domain` (general, web, ios, backend, ops, design), `part` (working-agreements, conventions, stack-rules, checklists, templates, playbooks, reference), `summary` and `adapt` (what to change). A line `<!-- tags: domain=...; part=... -->` under a heading overrides the file's tags for that section.
+1. Read the repo's README.md (section "Extractor"). Every note has front matter: `domain` (general, web, ios, android, backend, ops, design), `part` (working-agreements, conventions, stack-rules, checklists, templates, playbooks, reference), `summary` and `adapt` (what to change). A line `<!-- tags: domain=...; part=... -->` under a heading overrides the file's tags for that section.
 2. If you have the repo on disk, run: `python3 <repo>/extractor/extract.py list`, then
    `python3 <repo>/extractor/extract.py get --domain <general,web,...> [--part <...>] -o <project>/docs/rules-from-everything-mds.md`.
    If you only have GitHub access, read the files and keep sections whose domain matches one of mine and whose part is useful (same rules, by hand).

@@ -108,3 +108,25 @@ Whatever you choose, never trust `CF-Connecting-IP` or `X-Forwarded-For` unless 
 - **Deployments list is stale.** Old `github-pages` deployments stay until the `github-pages` environment is deleted.
 - **`.html` links.** Links with `.html` cause an extra redirect.
 - **Project name mismatch.** If the `name` in `wrangler.jsonc` does not match the Cloudflare project, the deploy fails.
+
+## 7. Front ends with a build step (Vite: Vue, React)
+<!-- tags: domain=web, ops; part=stack-rules -->
+
+```jsonc
+{
+  "name": "my-app",                 // agree this before the first deploy: it must match the Cloudflare project
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application" // so reloading /login does not give 404
+  }
+}
+```
+
+- Build command `npm ci && npm run build`, deploy command `npx wrangler deploy`. Set `NODE_VERSION` if the build tool needs a newer Node (check).
+- **Build variables and runtime variables are different places.** `VITE_` values are read while building, so add them under the project's build settings (check the menu name). Changing one needs a new build.
+- After each first deploy, check that every feature depending on a variable is switched on. A missing value often only shows as a disabled button.
+- `VITE_` values are public in the bundle: no secrets.
+- Put `_headers` in `public/` so it is copied into the build.
+- A policy without inline scripts may need `build.modulePreload.polyfill = false` in the Vite config.
+- Third-party sign-in buttons need their script, frame and connection addresses in the Content Security Policy; test them on the live site with the browser console open.

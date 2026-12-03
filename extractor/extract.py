@@ -14,11 +14,28 @@ the file's tags for that section (until the next ## heading).
 A section is kept when its domain matches ANY chosen domain AND its part
 matches ANY chosen part (an omitted filter means "all").
 """
-import argparse, json, pathlib, re, sys, zipfile
+import argparse, json, pathlib, posixpath, re, subprocess, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+REPO_URL = "https://github.com/bilgesucakir/everything-mds"
+
+def absolute_links(text, path, ref="main"):
+    """Turn relative links into repository addresses, so they still work in a copy."""
+    def fix(m):
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(path), m[1]))
+        if target.startswith("..") or not (ROOT / target.split("#")[0]).exists(): return m[0]
+        return f"]({REPO_URL}/blob/{ref}/{target})"
+    return re.sub(r"\]\((?![a-z]+:|#)([^)\s]+)\)", fix, text)
+
+def current_commit():
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
 DOMAINS = {"general": "working rules for any project", "web": "websites and web apps",
-           "ios": "iPhone apps and the App Store", "backend": "APIs and servers",
+           "ios": "iPhone apps and the App Store", "android": "Android apps and Google Play",
+           "backend": "APIs and servers",
            "ops": "hosting, domains, monitoring, costs", "design": "assets, fonts, visual design"}
 PARTS = {"working-agreements": "how the assistant should behave", "conventions": "how work is organised",
          "stack-rules": "rules tied to a specific tool or host", "checklists": "tick-box reviews",
@@ -72,8 +89,8 @@ def select(files, domains, parts):
         if secs: out.append((f, secs))
     return out
 
-def render_file(f, secs):
-    body = "\n\n".join(s["text"] for s in secs)
+def render_file(f, secs, ref="main"):
+    body = absolute_links("\n\n".join(s["text"] for s in secs), f["path"], ref)
     note = f.get("meta", {}).get("adapt", "")
     return f"<!-- from everything-mds: {f['path']}" + (f" | adapt: {note}" if note else "") + f" -->\n{body}\n"
 
@@ -97,14 +114,16 @@ def cmd_get(a):
     skip = set(split_list(a.exclude or ""))
     sel = [(f, s) for f, s in select(load(), d, p) if f["path"] not in skip]
     if not sel: sys.exit("nothing matched")
-    head = (f"<!-- Extracted from everything-mds. domains: {', '.join(d) or 'all'}; parts: {', '.join(p) or 'all'}.\n"
+    commit = current_commit()
+    ref = commit or "main"
+    head = (f"<!-- Extracted from everything-mds at {ref}. domains: {', '.join(d) or 'all'}; parts: {', '.join(p) or 'all'}.\n"
             f"     Adapt names/paths to this project; delete what does not apply. -->\n")
     out = pathlib.Path(a.output or ("everything-mds-extract.zip" if a.zip else "everything-mds-extract.md"))
     if a.zip:
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-            for f, s in sel: z.writestr(f["path"], f"# {f['title']}\n\n" + render_file(f, s))
+            for f, s in sel: z.writestr(f["path"], f"# {f['title']}\n\n" + render_file(f, s, ref))
     else:
-        out.write_text(head + "\n" + "\n---\n\n".join(f"# {f['title']}\n\n" + render_file(f, s) for f, s in sel), encoding="utf-8")
+        out.write_text(head + "\n" + "\n---\n\n".join(f"# {f['title']}\n\n" + render_file(f, s, ref) for f, s in sel), encoding="utf-8")
     print(f"wrote {out} ({len(sel)} files, {sum(len(s) for _, s in sel)} sections)")
 
 def cmd_check(a):
@@ -144,7 +163,7 @@ $("cp").onclick=()=>navigator.clipboard.writeText(build());</script></body></htm
 def cmd_build_page(a):
     data = {"domains": DOMAINS, "parts": PARTS, "files": [
         {"path": f["path"], "title": f["title"], "adapt": f["meta"].get("adapt", ""),
-         "sections": [s for s in f["sections"] if s["text"].strip()]} for f in load()]}
+         "sections": [{**s, "text": absolute_links(s["text"], f["path"])} for s in f["sections"] if s["text"].strip()]} for f in load()]}
     out = ROOT / "extractor" / "index.html"
     out.write_text(PAGE.replace("__DATA__", json.dumps(data).replace("</", "<\\/")), encoding="utf-8")
     print("wrote", out.relative_to(ROOT))

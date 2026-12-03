@@ -14,6 +14,8 @@ Last verified: 2026-10-18.
 ## 1. The pieces
 <!-- tags: part=reference -->
 
+This is one example stack. The database is a separate choice: for Postgres see [`database-neon-postgres.md`](database-neon-postgres.md). Sections 2 and 3 apply to either.
+
 | Piece | Service | Notes |
 |---|---|---|
 | API | **Render** web service (Docker), one fixed-price instance, region close to your users | Health check path `/actuator/health`; auto-deploy on every push to the deploy branch |
@@ -37,6 +39,10 @@ Last verified: 2026-10-18.
 
 - **Auto-deploy on merge means a merge is a deploy.** While an app is in store review, do not merge backend changes: the reviewer uses the live API.
 - **Render has no spending cap.** Keep one fixed-price instance and check the billing page and bandwidth emails weekly.
+- **Client IP and a proxy in front:** per-IP limits depend on which proxy sets the address header. Keep the DNS record unproxied unless the app handles the proxy's header.
+- **Default address:** once the custom domain works, consider turning off the `onrender.com` address (check).
+- **One instance:** in-memory counters and limits do not work across several instances.
+- **Email DNS:** a domain may have only one SPF record; merge senders into it.
 - **Backups:** decide where they are and test a restore; the free database tier has none.
 - **Billing alerts and spending caps:** check `checklists/attack-defense-checklist.md`.
 - **Migrations that copy data** (database to R2): default off, dry run first, never delete the source.

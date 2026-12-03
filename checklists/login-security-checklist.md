@@ -9,6 +9,8 @@ adapt: Applies if the new project has accounts or a token API.
 
 For an app with email-and-password accounts and a token-based API. It is a review aid, not a guarantee: it does not replace testing by someone independent.
 
+Last updated: 2026-12-03. Not re-verified against outside sources on that date.
+
 ## 1. Order of work on the login endpoint (cheap first, expensive last)
 
 1. Global per-IP request limit (in memory, almost free).
@@ -37,6 +39,7 @@ Add a **concurrency cap** around the password check: many different IPs, each be
 
 - Signature required and verified; reject unsigned ("none") tokens.
 - Secret is long (32 bytes or more), comes from the environment, and the server **refuses to start** with a development default on a real host.
+- The server also refuses secrets that are all zero bytes, too short, or identical to each other, and its error names the setting, never the value.
 - Short-lived access token; refresh tokens are random, stored **hashed**, rotated on use, and revoked on logout, password change and account deletion.
 - On every request, load the user from the database: deleted or unverified accounts lose access at once, the **role comes from the database**, not from the token.
 - A token version (or similar) invalidates old tokens after a password change or "log out everywhere".

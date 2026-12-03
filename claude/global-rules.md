@@ -26,6 +26,12 @@ Short rules to give an assistant such as Claude Code at the start of any project
 - If a change needs no documentation change, say so in the summary.
 - Treat documentation that no longer matches the code as a bug and report it.
 
+## Commands and handovers
+
+- A command handed to the owner says which shell it is for, and is written to work in that shell and version.
+- A command that fails must not leave a plausible-looking result behind (for example a generated "secret" that is empty or all zeros). Tell the owner how to recognise a good result.
+- Keep a status file (for example `docs/STATUS.md`: done, in progress, next, open decisions) and update it with each change, so a new session or person can continue at any point.
+
 ## Releases and live systems
 
 - **No deploys, merges to the release branch, or changes to a live backend without an explicit go.** Say when a merge would auto-deploy.

@@ -34,6 +34,7 @@ Cloudflare only points the name at Render. The files and the code stay on Render
 
    - A CNAME on the bare domain (`@`) is normally not allowed in DNS. Cloudflare allows it by **CNAME flattening** (it answers with the target's IP addresses). Other DNS providers use an ALIAS or ANAME record, or an A record to the IP address Render lists **(check Render's current instructions)**.
    - Keep the records **DNS only** while Render verifies the domain and issues the certificate.
+   - Before verifying, confirm that the record is saved and visible in public DNS, for example with `nslookup www.example.com 1.1.1.1`.
 5. Back in Render, press **Verify** next to each domain. Render then **issues a free TLS certificate** automatically; this usually takes minutes, sometimes longer **(check)**.
 6. Open `https://example.com` and `https://www.example.com`. One should redirect to the other; Render does this for you when both are added **(check which way it redirects)**.
 7. Update everything that contains the address: the app or site's own base-URL setting, links in emails, the privacy policy, the store listing, and canonical tags on the pages.

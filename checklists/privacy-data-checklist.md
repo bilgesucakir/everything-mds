@@ -9,6 +9,8 @@ adapt: Skip 'Apple specifics' unless shipping on the App Store.
 
 Not legal advice. Laws that often apply: GDPR (EU), KVKK (Türkiye), CCPA (California), and children's rules (COPPA, age limits). Check what applies to your users.
 
+Last updated: 2026-10-18.
+
 ## 1. Know your data
 
 - [ ] A list ("data inventory") of every kind of data you collect: account (email, name, username), content (notes, photos), location, device, usage, diagnostics.

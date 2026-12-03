@@ -16,14 +16,19 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`checklists/ui-quality-checklist.md`](checklists/ui-quality-checklist.md) | 20 UI checks and a ten-minute phone test |
 | [`checklists/login-security-checklist.md`](checklists/login-security-checklist.md) | Login and API security review points |
 | [`checklists/attack-defense-checklist.md`](checklists/attack-defense-checklist.md) | 20 common attacks (SQL/NoSQL injection, XSS, CSRF, DoS, bots, SSRF...) and how to guard against each, with layered rate limits, headers and release tests |
+| [`checklists/social-sign-in-checklist.md`](checklists/social-sign-in-checklist.md) | Sign in with Google and Apple: server checks, account linking, console setup |
 | [`checklists/privacy-data-checklist.md`](checklists/privacy-data-checklist.md) | Data inventory, user rights, policy, Apple privacy answers |
-| [`claude/project-claude-md-guide.md`](claude/project-claude-md-guide.md) | What to put in each project's `CLAUDE.md` (backend, iPhone app, website) with templates |
+| [`claude/project-claude-md-guide.md`](claude/project-claude-md-guide.md) | What to put in each project's `CLAUDE.md` (backend, iPhone app, website, web app, Android app) with templates |
 | [`workflow/board-and-cards.md`](workflow/board-and-cards.md) | GitHub Projects conventions and `gh` tips |
 | [`hosting/cloudflare-workers-and-domains.md`](hosting/cloudflare-workers-and-domains.md) | Domain at Cloudflare, static front end on Workers (free), DNS and email notes, what else Workers can do |
 | [`hosting/custom-domain-cloudflare-to-render.md`](hosting/custom-domain-cloudflare-to-render.md) | Domain at Cloudflare, site on Render: DNS records, certificate, optional proxy, and Workers vs Render |
 | [`hosting/render-backend.md`](hosting/render-backend.md) | A small API on Render with Atlas, R2 and email, and the operating lessons |
 | [`design/design-asset-specs.md`](design/design-asset-specs.md) | App icon, screenshot and header asset sizes and rules |
 | [`design/fonts.md`](design/fonts.md) | Where to find free fonts and how to check a licence |
+| [`design/avoid-generic-looks.md`](design/avoid-generic-looks.md) | Choosing colours and fonts on purpose; looks to avoid; `DESIGN.md` outline |
+| [`app-review/google-play-account.md`](app-review/google-play-account.md) | Google Play developer account setup |
+| [`workflow/naming-and-rename.md`](workflow/naming-and-rename.md) | Settle a product name early; rename checklist |
+| [`hosting/database-neon-postgres.md`](hosting/database-neon-postgres.md) | Postgres on Neon: connections, migrations, roles, free plan |
 
 ## How to use
 
@@ -35,7 +40,7 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 
 Two ways to copy just the notes you need into another project: **run the script**, or **give a prompt to your assistant**.
 
-Every note is tagged with a **domain** (`general`, `web`, `ios`, `backend`, `ops`, `design`) and a **part** (`working-agreements`, `conventions`, `stack-rules`, `checklists`, `templates`, `playbooks`, `reference`) in its front matter. Mixed files tag single sections with `<!-- tags: domain=ios; part=templates -->` under the heading. A section is kept when its domain matches **any** chosen domain and its part matches **any** chosen part (no filter = all).
+Every note is tagged with a **domain** (`general`, `web`, `ios`, `android`, `backend`, `ops`, `design`) and a **part** (`working-agreements`, `conventions`, `stack-rules`, `checklists`, `templates`, `playbooks`, `reference`) in its front matter. Mixed files tag single sections with `<!-- tags: domain=ios; part=templates -->` under the heading. A section is kept when its domain matches **any** chosen domain and its part matches **any** chosen part (no filter = all).
 
 ### Option 1: run the script (Python 3, no dependencies)
 

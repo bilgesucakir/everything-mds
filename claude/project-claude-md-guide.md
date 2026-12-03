@@ -131,6 +131,58 @@ Which public pages must exist and why (for example privacy policy and support pa
 - Do not push without the owner's go.
 ```
 
+## Template: web app (single-page app with an API)
+<!-- tags: domain=web; part=templates -->
+
+```markdown
+# <name> web: rules for Claude
+
+## Purpose
+Who uses it, which API it calls, where it is hosted.
+
+## Security
+- No raw HTML from user input. No tokens in URLs or logs. Say where tokens are kept and why.
+- Anything built into the bundle is public: no secrets.
+- Do not add third-party script origins without asking.
+- All API calls go through one client module. The API decides access; route guards are only convenience.
+
+## Dependencies
+- Check advisories and ask before adding a package. Pin versions and commit the lock file.
+
+## Quality
+- Type check, build and dependency audit pass before a change is done.
+- User text lives in the translation files. Check keyboard focus, contrast and phone width.
+
+## Documentation and deploys
+- Update README, environment example and status file in the same change.
+- Say when a merge deploys. Do not commit or push without asking.
+```
+
+## Template: Android app
+<!-- tags: domain=android; part=templates -->
+
+```markdown
+# <name> Android app: rules for Claude
+
+## Purpose
+What the app does and who uses it.
+
+## Builds and versions
+- The version code only goes up. Signing keys never enter the repository.
+
+## UI rules
+- Follow Material guidelines; use theme colours and text styles, no hardcoded colours or sizes.
+- Support dark theme and large font sizes; label every icon-only control for TalkBack.
+- All user text in string resources, in every shipped language.
+
+## Permissions and privacy
+- Ask for a permission when the feature is used. Keep the Play data safety form in step with the code.
+
+## Tests and releases
+- Unit tests mock the network and permissions.
+- No release or store change without the owner's go.
+```
+
 ## Things to add later as projects grow
 
 - A short "decisions" file (licences, which paid plans are in use, what is deliberately not done) that every session can read.
