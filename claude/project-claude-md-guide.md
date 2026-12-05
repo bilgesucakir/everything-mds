@@ -44,6 +44,9 @@ One paragraph: what the API serves, who calls it, where it runs.
 - Tests never need real credentials or network access.
 - End-to-end tests against real services belong to <owner>; do not write or run them.
 
+## Code layout
+- Java / Spring: follow `backend/spring-api-structure.md` (layer-first packages, service interface plus implementation).
+
 ## Security
 - Every endpoint that takes an id checks that it belongs to the caller (or the caller is an admin).
 - Admin access is checked on the server, from the database, not from the token.

@@ -9,7 +9,7 @@ adapt: Delete sections for parts the project does not have (no uploads, no brows
 
 For a web app or mobile app with an API and a database. Part A lists the attacks; Part B gives the defenses for each. Login, token and password-reset details are in [`login-security-checklist.md`](login-security-checklist.md) and are only linked here. It is a review aid, not a guarantee.
 
-Last updated: 2026-11-28.
+Last updated: 2026-12-05.
 
 ## Part A: attacks to plan for
 
@@ -46,6 +46,7 @@ Last updated: 2026-11-28.
 - [ ] Validate all input with a schema (Pydantic, Zod, Joi): type, length, format, allowed values. Reject unknown fields.
 - [ ] The database user the app connects with has only the rights it needs (no DROP, no admin).
 - [ ] No shell commands built from user input. If needed, pass arguments as a list (`subprocess.run([...])`, never `shell=True`).
+- [ ] Spreadsheet and CSV exports: neutralise cells starting with `=`, `+`, `-` or `@` (formula injection).
 - [ ] File paths: generate the name on the server; if a user value is used, resolve the path and check it is still inside the allowed folder.
 
 ### 4. Cross-site scripting (XSS)
@@ -81,6 +82,7 @@ Rate limits in layers, cheapest first:
 | Per user | Authenticated routes | e.g. 1000 requests per hour per user |
 | Per action that costs money | Emails, SMS, LLM calls, uploads | Daily cap per user **and** a global daily cap for the whole app |
 
+- [ ] Every public route and every route that sends a code or email has its own limit; the test profile overrides them.
 - [ ] Return `429 Too Many Requests` with a `Retry-After` header.
 - [ ] Use the real client IP only from your own proxy's header (see the login checklist, section 3).
 - [ ] Counters shared across instances (Redis) once there is more than one instance.

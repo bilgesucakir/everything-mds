@@ -18,6 +18,9 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`checklists/attack-defense-checklist.md`](checklists/attack-defense-checklist.md) | 20 common attacks (SQL/NoSQL injection, XSS, CSRF, DoS, bots, SSRF...) and how to guard against each, with layered rate limits, headers and release tests |
 | [`checklists/social-sign-in-checklist.md`](checklists/social-sign-in-checklist.md) | Sign in with Google and Apple: server checks, account linking, console setup |
 | [`checklists/privacy-data-checklist.md`](checklists/privacy-data-checklist.md) | Data inventory, user rights, policy, Apple privacy answers |
+| [`backend/spring-api-structure.md`](backend/spring-api-structure.md) | Layer-first packages, service interfaces, architecture test, tests without real email, scheduled jobs |
+| [`backend/api-security-patterns.md`](backend/api-security-patterns.md) | Ownership routes and matrix tests, anti-enumeration, versioned writes, logging, location privacy, exports |
+| [`backend/search-and-maps.md`](backend/search-and-maps.md) | Turkish-insensitive search; OpenStreetMap usage rules |
 | [`claude/project-claude-md-guide.md`](claude/project-claude-md-guide.md) | What to put in each project's `CLAUDE.md` (backend, iPhone app, website, web app, Android app) with templates |
 | [`workflow/board-and-cards.md`](workflow/board-and-cards.md) | GitHub Projects conventions and `gh` tips |
 | [`hosting/cloudflare-workers-and-domains.md`](hosting/cloudflare-workers-and-domains.md) | Domain at Cloudflare, static front end on Workers (free), DNS and email notes, what else Workers can do |

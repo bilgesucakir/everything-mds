@@ -9,7 +9,7 @@ adapt: Skip 'Apple specifics' unless shipping on the App Store.
 
 Not legal advice. Laws that often apply: GDPR (EU), KVKK (Türkiye), CCPA (California), and children's rules (COPPA, age limits). Check what applies to your users.
 
-Last updated: 2026-10-18.
+Last updated: 2026-12-05.
 
 ## 1. Know your data
 
@@ -54,3 +54,11 @@ Last updated: 2026-10-18.
 - [ ] No personal data in logs or error reports.
 - [ ] A plan for a data breach: who you tell and how fast.
 - [ ] Email limits and caps, so a bug or attack cannot send unlimited mail.
+
+## 7. Building it (GDPR / KVKK)
+
+- [ ] Retention jobs delete old data in batches, each step isolated so one failure does not stop the others.
+- [ ] "Download my data" returns the person's data as JSON.
+- [ ] A written **deletion map**: for each table, what is deleted with the account, what cascades and what is anonymised.
+- [ ] Reports about or by the person and other personal rows are removed with the account.
+- [ ] Field encryption, location privacy and minimum group sizes: see [`../backend/api-security-patterns.md`](../backend/api-security-patterns.md).

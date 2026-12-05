@@ -36,6 +36,15 @@ WHEN DONE
 - Send exact interfaces (JSON shape, file names) to the other agents who need them.
 ```
 
+## Extra rules for subagents that write code
+
+Add these to the brief unless the owner says otherwise:
+
+- Run no git commands.
+- Never read `.env` files and do not connect to databases other than throwaway test containers.
+- Keep the repository's existing line endings.
+- Report test totals from the test reports (for Maven, summed from the surefire XML), not from memory or a partial console log.
+
 ## Tips
 
 - One task per message. Corrections go in a second short message that says which part is replaced.

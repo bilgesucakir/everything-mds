@@ -9,7 +9,7 @@ adapt: Applies if the new project has accounts or a token API.
 
 For an app with email-and-password accounts and a token-based API. It is a review aid, not a guarantee: it does not replace testing by someone independent.
 
-Last updated: 2026-12-03. Not re-verified against outside sources on that date.
+Last updated: 2026-12-05. Not re-verified against outside sources on that date.
 
 ## 1. Order of work on the login endpoint (cheap first, expensive last)
 
@@ -26,7 +26,7 @@ Add a **concurrency cap** around the password check: many different IPs, each be
 
 - Same message for "unknown email" and "wrong password".
 - Same **timing** for both: for an unknown email, run a dummy hash check against a fixed hash.
-- Forgot-password and resend-email answer the same way whether the email exists or not.
+- Sign-up, forgot-password, resend-email and change of email answer the same way whether the email exists or not, and no code goes to a taken address.
 
 ## 3. Client IP and rate limits
 
