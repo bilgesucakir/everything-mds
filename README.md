@@ -13,6 +13,8 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`app-review/app-store-review-checklist.md`](app-review/app-store-review-checklist.md) | What to verify before, during and after App Store review |
 | [`app-review/submission-playbook.md`](app-review/submission-playbook.md) | Step-by-step order of work for a first submission, and the traps |
 | [`app-review/review-notes-template.md`](app-review/review-notes-template.md) | App Review notes: template and worked example |
+| [`checklists/gap-investigation.md`](checklists/gap-investigation.md) | After a milestone: docs against what was built, and decisions made without asking |
+| [`checklists/efficiency-investigation.md`](checklists/efficiency-investigation.md) | Is it solved the direct way: design, runtime, cost, the assistant's own way of working |
 | [`checklists/ui-quality-checklist.md`](checklists/ui-quality-checklist.md) | 20 UI checks and a ten-minute phone test |
 | [`checklists/login-security-checklist.md`](checklists/login-security-checklist.md) | Login and API security review points |
 | [`checklists/attack-defense-checklist.md`](checklists/attack-defense-checklist.md) | 20 common attacks (SQL/NoSQL injection, XSS, CSRF, DoS, bots, SSRF...) and how to guard against each, with layered rate limits, headers and release tests |

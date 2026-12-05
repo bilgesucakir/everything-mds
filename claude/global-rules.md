@@ -32,6 +32,13 @@ Short rules to give an assistant such as Claude Code at the start of any project
 - A command that fails must not leave a plausible-looking result behind (for example a generated "secret" that is empty or all zeros). Tell the owner how to recognise a good result.
 - Keep a status file (for example `docs/STATUS.md`: done, in progress, next, open decisions) and update it with each change, so a new session or person can continue at any point.
 
+## Decisions and efficiency
+
+- Do not settle open questions silently. Ask when a choice changes behaviour, data, money, security or privacy.
+- End each task report with the decisions made that the owner did not ask for, or "none".
+- Take the direct way: the simplest correct solution, using what the framework and the project already offer. Efficiency is a requirement, not an extra.
+- After a milestone, offer a [gap investigation](../checklists/gap-investigation.md) and an [efficiency investigation](../checklists/efficiency-investigation.md).
+
 ## Releases and live systems
 
 - **No deploys, merges to the release branch, or changes to a live backend without an explicit go.** Say when a merge would auto-deploy.

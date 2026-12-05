@@ -32,6 +32,7 @@ RULES
 - Tests and docs expected.
 
 WHEN DONE
+- List every decision you made that the brief did not settle (or "none"), and any simpler approach you rejected and why.
 - Tell the owner (or me) what changed, how to try it, and what is still open.
 - Send exact interfaces (JSON shape, file names) to the other agents who need them.
 ```
