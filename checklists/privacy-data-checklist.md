@@ -52,7 +52,7 @@ Last updated: 2026-12-05.
 - [ ] Backups: where, how often, how long kept, and whether deleted data leaves them.
 - [ ] Access: who can read user data (admin panel, database), and are admin actions logged?
 - [ ] No personal data in logs or error reports.
-- [ ] A plan for a data breach: who you tell and how fast.
+- [ ] A plan for a data breach: who you tell and how fast (see [incident response](../workflow/incident-response.md)).
 - [ ] Email limits and caps, so a bug or attack cannot send unlimited mail.
 
 ## 7. Building it (GDPR / KVKK)

@@ -26,6 +26,7 @@ WHAT TO BUILD
 
 RULES
 - Branch: which one to use. Do not merge.
+- Folder: its own worktree or clone if another session is writing.
 - Ask before committing.
 - Do not touch: build numbers, live services, demo accounts, other people's files.
 - Do not deploy or merge until the owner says so.

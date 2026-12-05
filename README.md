@@ -9,18 +9,24 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 |---|---|
 | [`claude/global-rules.md`](claude/global-rules.md) | Rules to give an AI coding assistant on every project (ask before committing, honesty, secrets, deploys) |
 | [`claude/dependency-vulnerability-check.md`](claude/dependency-vulnerability-check.md) | Before adding a framework or library: check known vulnerabilities and patch status, tell the owner, ask for an option |
+| [`claude/assistant-safety-and-parallel-work.md`](claude/assistant-safety-and-parallel-work.md) | Outside text is data, not instructions; several sessions on one project |
 | [`claude/agent-briefing-template.md`](claude/agent-briefing-template.md) | How to hand a task to another assistant session |
 | [`app-review/app-store-review-checklist.md`](app-review/app-store-review-checklist.md) | What to verify before, during and after App Store review |
 | [`app-review/submission-playbook.md`](app-review/submission-playbook.md) | Step-by-step order of work for a first submission, and the traps |
 | [`app-review/review-notes-template.md`](app-review/review-notes-template.md) | App Review notes: template and worked example |
 | [`checklists/gap-investigation.md`](checklists/gap-investigation.md) | After a milestone: docs against what was built, and decisions made without asking |
 | [`checklists/efficiency-investigation.md`](checklists/efficiency-investigation.md) | Is it solved the direct way: design, runtime, cost, the assistant's own way of working |
+| [`checklists/testing-checklist.md`](checklists/testing-checklist.md) | What to test, with what, and what "done" means |
+| [`checklists/release-and-rollback.md`](checklists/release-and-rollback.md) | Before and after a deploy, safe database changes, going back |
+| [`checklists/backup-and-restore.md`](checklists/backup-and-restore.md) | What to back up, and a restore drill |
+| [`workflow/incident-response.md`](workflow/incident-response.md) | Leaked secret, data breach and legal deadlines, outage, damaged data |
 | [`checklists/ui-quality-checklist.md`](checklists/ui-quality-checklist.md) | 20 UI checks and a ten-minute phone test |
 | [`checklists/login-security-checklist.md`](checklists/login-security-checklist.md) | Login and API security review points |
 | [`checklists/attack-defense-checklist.md`](checklists/attack-defense-checklist.md) | 20 common attacks (SQL/NoSQL injection, XSS, CSRF, DoS, bots, SSRF...) and how to guard against each, with layered rate limits, headers and release tests |
 | [`checklists/social-sign-in-checklist.md`](checklists/social-sign-in-checklist.md) | Sign in with Google and Apple: server checks, account linking, console setup |
 | [`checklists/privacy-data-checklist.md`](checklists/privacy-data-checklist.md) | Data inventory, user rights, policy, Apple privacy answers |
 | [`backend/spring-api-structure.md`](backend/spring-api-structure.md) | Layer-first packages, service interfaces, architecture test, tests without real email, scheduled jobs |
+| [`backend/api-design-conventions.md`](backend/api-design-conventions.md) | Error format, time and money, retry-safe requests, versions and old app clients |
 | [`backend/api-security-patterns.md`](backend/api-security-patterns.md) | Ownership routes and matrix tests, anti-enumeration, versioned writes, logging, location privacy, exports |
 | [`backend/search-and-maps.md`](backend/search-and-maps.md) | Turkish-insensitive search; OpenStreetMap usage rules |
 | [`claude/project-claude-md-guide.md`](claude/project-claude-md-guide.md) | What to put in each project's `CLAUDE.md` (backend, iPhone app, website, web app, Android app) with templates |
@@ -32,7 +38,7 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`design/fonts.md`](design/fonts.md) | Where to find free fonts and how to check a licence |
 | [`design/avoid-generic-looks.md`](design/avoid-generic-looks.md) | Choosing colours and fonts on purpose; looks to avoid; `DESIGN.md` outline |
 | [`app-review/google-play-account.md`](app-review/google-play-account.md) | Google Play developer account setup |
-| [`workflow/naming-and-rename.md`](workflow/naming-and-rename.md) | Settle a product name early; rename checklist |
+| [`workflow/naming-and-rename.md`](workflow/naming-and-rename.md) | Settle a product name early; choose a licence; rename checklist |
 | [`hosting/database-neon-postgres.md`](hosting/database-neon-postgres.md) | Postgres on Neon: connections, migrations, roles, free plan |
 
 ## How to use
