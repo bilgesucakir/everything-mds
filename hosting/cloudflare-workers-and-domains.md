@@ -70,7 +70,7 @@ Last verified: 2026-10-18. Cloudflare changes screens and limits often; items ma
 
 - With the domain registered at Cloudflare, the DNS zone is in the same account, which is what makes the custom-domain step automatic. Records for mail (SPF, DKIM, DMARC) are added in the same **DNS → Records** page.
 - **Sending mail** from the domain (for example verification emails from an app) needs the sending service to verify the domain: add the SPF and DKIM records the service shows you, and a DMARC record. Without them, mail lands in spam or is refused.
-- **Receiving mail** for a public address such as `support@your-domain` without a mailbox: Cloudflare **Email Routing** forwards it to a real inbox. Test by sending a message from a different address and replying to it **(check how yours was set up)**.
+- **Receiving mail** for a public address such as `support@your-domain` without a mailbox: Cloudflare **Email Routing** forwards it to a real inbox. Step by step, including replying from the support address: [`support-mailbox-cloudflare-gmail.md`](support-mailbox-cloudflare-gmail.md).
 - Use one contact address everywhere (store listing, support page, privacy policy, app, review contact).
 
 ## 5. What is a Worker?

@@ -42,6 +42,7 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`app-review/apple-paid-apps-and-iap-key.md`](app-review/apple-paid-apps-and-iap-key.md) | Paid Apps agreement, bank and tax forms, In-App Purchase key |
 
 | [`workflow/naming-and-rename.md`](workflow/naming-and-rename.md) | Settle a product name early; choose a licence; rename checklist |
+| [`hosting/support-mailbox-cloudflare-gmail.md`](hosting/support-mailbox-cloudflare-gmail.md) | A free support@ address: receive with Cloudflare Email Routing, reply from it through an SMTP relay |
 | [`hosting/database-neon-postgres.md`](hosting/database-neon-postgres.md) | Postgres on Neon: connections, migrations, roles, free plan |
 
 ## How to use
