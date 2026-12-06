@@ -24,3 +24,15 @@ Start early: verification can take days, and it blocks publishing.
 - [ ] Account deletion is available in the app and through a web address (check).
 - [ ] A demo account for reviewers, with fictional data.
 - [ ] Signing keys and their recovery stored safely, outside the repository.
+
+## Purchase checks: service account
+
+Needed only if the server verifies purchases.
+
+- [ ] In the same Google Cloud project, enable the **Google Play Android Developer API**.
+- [ ] Create a service account with **no project roles**. Under Keys, add a JSON key; it can be downloaded **once**. Accounts without an organisation are not blocked from creating keys; organisation accounts may need the key-creation policy changed (check).
+- [ ] Put the **whole JSON** into the API host as one environment variable. Never in git or chat (see [`../hosting/render-backend.md`](../hosting/render-backend.md) for pasting multi-line secrets).
+- [ ] In Play Console, Users and permissions: invite the service account's email with the permissions to **view financial data** and **manage orders and subscriptions** (check the names).
+- [ ] This needs the developer account to be verified first (identity, a real Android device and a phone number). The device can be borrowed; sign out of the developer account on it afterwards.
+- [ ] In-app products can be created only after an app build with billing has been uploaded.
+- [ ] Test with a licence tester account before release.

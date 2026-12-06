@@ -30,6 +30,7 @@ Short rules to give an assistant such as Claude Code at the start of any project
 
 - A command handed to the owner says which shell it is for, and is written to work in that shell and version.
 - A command that fails must not leave a plausible-looking result behind (for example a generated "secret" that is empty or all zeros). Tell the owner how to recognise a good result.
+- Scripted edits of documents: write the script to a file (not a shell heredoc or inline command), because shells swallow backslashes, and Markdown table cells use `\|`. After any bulk edit compare with the last commit and check that only the intended lines changed, and that no literal `\n` is left in the text.
 - Keep a status file (for example `docs/STATUS.md`: done, in progress, next, open decisions) and update it with each change, so a new session or person can continue at any point.
 
 ## Decisions and efficiency

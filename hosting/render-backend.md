@@ -32,6 +32,10 @@ This is one example stack. The database is a separate choice: for Postgres see [
 - The server **refuses to start** with a development secret on a real host (see `checklists/login-security-checklist.md`).
 - Settings that choose behaviour (`UPLOAD_STORAGE`, migration flags) are set in the dashboard, not in the file, so a Blueprint sync never resets them.
 - One variable holds the service's own public URL; it is baked into email links, so update it if the assigned URL differs.
+- **Environment variables:** an unused variable on the host is harmless. Reserving the final names early avoids renames later; document them as "reserved, not used yet" in the deploy notes.
+- Saving environment variables redeploys the service (a few minutes).
+- **Multi-line secrets** (a `.p8` key, a service-account JSON): open the file in a text editor, copy everything, and paste it as it is, with real line breaks and the BEGIN/END lines. Do not type `\n` by hand or wrap it in quotes.
+- Secrets go only into the host's environment settings: never chat, git or a repository, even a private one.
 - A mail sender address must be one your SMTP provider is allowed to send from (verify the domain with SPF/DKIM first).
 
 ## 3. Operations lessons

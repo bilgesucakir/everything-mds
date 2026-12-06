@@ -13,6 +13,10 @@ The order of work for shipping an iOS app, with the traps that cost time. Pair i
 
 - Before you start, check https://developer.apple.com/news/ for a **new release of the App Review Guidelines** (and a new Program License Agreement or Xcode/SDK requirement). Compare it with the "Last verified" revision in `app-store-review-checklist.md` and update the checklist first.
 
+## 0b. Start the slow parts first
+
+- Developer accounts, the Paid Apps agreement, bank and tax forms, and device verification take days and block releases. Start them before the app code is ready: [`apple-paid-apps-and-iap-key.md`](apple-paid-apps-and-iap-key.md), [`google-play-account.md`](google-play-account.md).
+
 ## 1. Versions and build numbers
 
 - The **version** (for example `1.0.0`) is what users see. The **build number** is a counter.

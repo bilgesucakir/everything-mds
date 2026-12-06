@@ -23,9 +23,10 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`checklists/ui-quality-checklist.md`](checklists/ui-quality-checklist.md) | 20 UI checks and a ten-minute phone test |
 | [`checklists/login-security-checklist.md`](checklists/login-security-checklist.md) | Login and API security review points |
 | [`checklists/attack-defense-checklist.md`](checklists/attack-defense-checklist.md) | 20 common attacks (SQL/NoSQL injection, XSS, CSRF, DoS, bots, SSRF...) and how to guard against each, with layered rate limits, headers and release tests |
-| [`checklists/social-sign-in-checklist.md`](checklists/social-sign-in-checklist.md) | Sign in with Google and Apple: server checks, account linking, console setup |
+| [`checklists/social-sign-in-checklist.md`](checklists/social-sign-in-checklist.md) | Sign in with Google and Apple: server checks, account linking, Google client id and where it is set |
+| [`checklists/legal-texts-and-consents.md`](checklists/legal-texts-and-consents.md) | Legal texts, separate consents, data controller, transfers abroad, accepted-version tracking in the API |
 | [`checklists/privacy-data-checklist.md`](checklists/privacy-data-checklist.md) | Data inventory, user rights, policy, Apple privacy answers |
-| [`backend/spring-api-structure.md`](backend/spring-api-structure.md) | Layer-first packages, service interfaces, architecture test, tests without real email, scheduled jobs |
+| [`backend/spring-api-structure.md`](backend/spring-api-structure.md) | Layer-first packages, service interfaces, architecture test, tests without real email, scheduled jobs, migrations |
 | [`backend/api-design-conventions.md`](backend/api-design-conventions.md) | Error format, time and money, retry-safe requests, versions and old app clients |
 | [`backend/api-security-patterns.md`](backend/api-security-patterns.md) | Ownership routes and matrix tests, anti-enumeration, versioned writes, logging, location privacy, exports |
 | [`backend/search-and-maps.md`](backend/search-and-maps.md) | Turkish-insensitive search; OpenStreetMap usage rules |
@@ -37,7 +38,9 @@ Markdown files I reuse across projects: checklists, templates, rules for AI codi
 | [`design/design-asset-specs.md`](design/design-asset-specs.md) | App icon, screenshot and header asset sizes and rules |
 | [`design/fonts.md`](design/fonts.md) | Where to find free fonts and how to check a licence |
 | [`design/avoid-generic-looks.md`](design/avoid-generic-looks.md) | Choosing colours and fonts on purpose; looks to avoid; `DESIGN.md` outline |
-| [`app-review/google-play-account.md`](app-review/google-play-account.md) | Google Play developer account setup |
+| [`app-review/google-play-account.md`](app-review/google-play-account.md) | Google Play developer account setup, service account for purchase checks |
+| [`app-review/apple-paid-apps-and-iap-key.md`](app-review/apple-paid-apps-and-iap-key.md) | Paid Apps agreement, bank and tax forms, In-App Purchase key |
+
 | [`workflow/naming-and-rename.md`](workflow/naming-and-rename.md) | Settle a product name early; choose a licence; rename checklist |
 | [`hosting/database-neon-postgres.md`](hosting/database-neon-postgres.md) | Postgres on Neon: connections, migrations, roles, free plan |
 

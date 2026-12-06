@@ -59,3 +59,11 @@ An architecture test using plain classpath scanning needs no extra library:
 - [ ] Safe to run twice and on several instances: claim the work first with a row keyed on (subject, period), for example `insert ... on conflict do nothing`.
 - [ ] One transaction per item, so one failure does not stop or undo the rest.
 - [ ] Large deletes run in batches.
+
+## Database migrations (Flyway)
+<!-- tags: part=conventions -->
+
+- [ ] Never edit an applied migration, not even its line endings: the checksum changes and startup fails.
+- [ ] When two branches each add a migration, merge them in version order and renumber the later one before merging. Run the second branch in its own git worktree.
+- [ ] A new migration also updates the tests that count migrations or seeded rows.
+- [ ] Rebuild an empty database from all migrations in a test.

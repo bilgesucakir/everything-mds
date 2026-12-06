@@ -29,7 +29,7 @@ Last updated: 2026-12-05.
 ## 3. Documents
 
 - [ ] A public **privacy policy** that matches the real behaviour, in the languages you ship; linked in the app (sign-up and settings) and in the store listing.
-- [ ] Terms of use if you have accounts or user content; record which version each user accepted.
+- [ ] Terms of use if you have accounts or user content; record which version each user accepted. Texts, consents, controller details and version tracking: [`legal-texts-and-consents.md`](legal-texts-and-consents.md).
 - [ ] A contact address for privacy requests that you monitor.
 - [ ] Update the policy and the store privacy answers **together** whenever something changes.
 
